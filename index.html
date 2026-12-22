@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Productivity Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-mark" aria-hidden="true"><span class="brand-mark__icon">&#9670;</span></div>
+        <div>
+          <p class="brand-name">StudyFlow</p>
+          <p class="brand-tag">Productivity System</p>
+        </div>
+      </div>
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <p class="nav-section-label">Menu</p>
+        <button class="nav-item is-active" data-page="dashboard"><span class="nav-item__icon" aria-hidden="true">&#9632;</span><span class="nav-item__text">Dashboard</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-item__icon" aria-hidden="true">&#10003;</span><span class="nav-item__text">Tasks</span></button>
+        <button class="nav-item" data-page="subjects"><span class="nav-item__icon" aria-hidden="true">&#9733;</span><span class="nav-item__text">Subjects</span></button>
+        <button class="nav-item" data-page="calendar"><span class="nav-item__icon" aria-hidden="true">&#9634;</span><span class="nav-item__text">Calendar</span></button>
+        <button class="nav-item" data-page="timetable"><span class="nav-item__icon" aria-hidden="true">&#9719;</span><span class="nav-item__text">Timetable</span></button>
+        <button class="nav-item" data-page="notes"><span class="nav-item__icon" aria-hidden="true">&#9998;</span><span class="nav-item__text">Notes</span></button>
+        <button class="nav-item" data-page="progress"><span class="nav-item__icon" aria-hidden="true">&#9650;</span><span class="nav-item__text">Progress</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-item__icon" aria-hidden="true">&#9881;</span><span class="nav-item__text">Settings</span></button>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar-profile">
+          <div class="sidebar-profile__avatar" aria-hidden="true">S</div>
+          <div class="sidebar-profile__info">
+            <p class="sidebar-profile__name">Student</p>
+            <p class="sidebar-profile__meta">Local workspace</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><span></span><span></span><span></span></button>
+          <div>
+            <p class="topbar__eyebrow">Student Productivity Management System</p>
+            <h1 class="topbar__title" id="page-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <div class="topbar__date" id="topbar-date"></div>
+          <button class="btn btn--ghost btn--small topbar__theme-btn" id="topbar-theme-btn" type="button" aria-label="Toggle theme">
+            <span id="topbar-theme-icon" aria-hidden="true">&#9790;</span>
+            <span class="topbar__theme-text" id="topbar-theme-text">Dark mode</span>
+          </button>
+        </div>
+      </header>
+      <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+      <main class="main-content">
+
+        <section class="page is-active" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <h2 class="page-heading">Overview</h2>
+              <p class="page-subheading">Your productivity snapshot at a glance.</p>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Total Tasks</p><span class="stat-card__badge stat-card__badge--blue">All</span></div><p class="stat-card__value" id="dash-total">0</p><p class="stat-card__note">Tasks in your workspace</p></div>
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Completed</p><span class="stat-card__badge stat-card__badge--green">Done</span></div><p class="stat-card__value stat-card__value--green" id="dash-completed">0</p><p class="stat-card__note">Tasks finished</p></div>
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Pending</p><span class="stat-card__badge stat-card__badge--amber">Open</span></div><p class="stat-card__value stat-card__value--amber" id="dash-pending">0</p><p class="stat-card__note">Tasks still to do</p></div>
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Overdue</p><span class="stat-card__badge stat-card__badge--red">Alert</span></div><p class="stat-card__value stat-card__value--red" id="dash-overdue">0</p><p class="stat-card__note">Past due date</p></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Task Completion</h3><p class="card__subtitle">How much of your work is done</p></div><span class="pill pill--blue" id="dash-percent-pill">0%</span></div>
+              <div class="progress-ring-wrap">
+                <div class="progress-ring" id="dash-progress-ring" style="--pct:0;"><div class="progress-ring__inner"><span class="progress-ring__value" id="dash-percent">0%</span><span class="progress-ring__label">Complete</span></div></div>
+                <div class="progress-legend">
+                  <div class="legend-item"><span class="legend-dot legend-dot--green"></span><span>Completed</span><strong id="dash-legend-completed">0</strong></div>
+                  <div class="legend-item"><span class="legend-dot legend-dot--amber"></span><span>In Progress</span><strong id="dash-legend-progress">0</strong></div>
+                  <div class="legend-item"><span class="legend-dot legend-dot--blue"></span><span>Pending</span><strong id="dash-legend-pending">0</strong></div>
+                  <div class="legend-item"><span class="legend-dot legend-dot--red"></span><span>Overdue</span><strong id="dash-legend-overdue">0</strong></div>
+                </div>
+              </div>
+              <div class="bar-track bar-track--lg" aria-label="Completion progress"><div class="bar-fill" id="dash-progress-bar" style="width:0%"></div></div>
+              <p class="muted-note" id="dash-progress-note">Complete tasks to see your progress grow.</p>
+            </div>
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Upcoming Deadlines</h3><p class="card__subtitle">Tasks due soon</p></div><span class="pill pill--neutral" id="dash-upcoming-count">0</span></div>
+              <ul class="simple-list" id="dash-upcoming-list"></ul>
+              <p class="empty-inline" id="dash-upcoming-empty">No upcoming deadlines. You're all clear!</p>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Reminders</h3><p class="card__subtitle">Overdue and due-soon assignments</p></div></div>
+              <div class="reminder-group"><p class="reminder-group__title reminder-group__title--red">Overdue</p><ul class="simple-list" id="dash-overdue-list"></ul><p class="empty-inline" id="dash-overdue-empty">No overdue tasks.</p></div>
+              <div class="reminder-group"><p class="reminder-group__title reminder-group__title--amber">Due in the next 3 days</p><ul class="simple-list" id="dash-soon-list"></ul><p class="empty-inline" id="dash-soon-empty">Nothing due in the next 3 days.</p></div>
+            </div>
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Weekly Productivity</h3><p class="card__subtitle">Tasks completed in the last 7 days</p></div></div>
+              <div class="weekly-chart" id="dash-weekly-chart"></div>
+              <p class="muted-note">Based on tasks marked as completed.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div><h3 class="card__title">Status Breakdown</h3><p class="card__subtitle">Tasks by current status</p></div></div>
+            <div class="chart-bars" id="dash-status-chart">
+              <div class="chart-bar-row"><div class="chart-bar-row__label"><span>Pending</span><span id="chart-pending-val">0</span></div><div class="bar-track"><div class="bar-fill bar-fill--blue" id="chart-pending-bar" style="width:0%"></div></div></div>
+              <div class="chart-bar-row"><div class="chart-bar-row__label"><span>In Progress</span><span id="chart-progress-val">0</span></div><div class="bar-track"><div class="bar-fill bar-fill--amber" id="chart-progress-bar" style="width:0%"></div></div></div>
+              <div class="chart-bar-row"><div class="chart-bar-row__label"><span>Completed</span><span id="chart-completed-val">0</span></div><div class="bar-track"><div class="bar-fill bar-fill--green" id="chart-completed-bar" style="width:0%"></div></div></div>
+              <div class="chart-bar-row"><div class="chart-bar-row__label"><span>Overdue</span><span id="chart-overdue-val">0</span></div><div class="bar-track"><div class="bar-fill bar-fill--red" id="chart-overdue-bar" style="width:0%"></div></div></div>
+            </div>
+            <p class="muted-note">Overdue counts tasks past their due date that are not completed.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="page-header">
+            <div><h2 class="page-heading">Tasks</h2><p class="page-subheading">Create, track, and manage your assignments.</p></div>
+            <button class="btn btn--primary" id="btn-add-task" type="button"><span class="btn__icon">+</span> Add Task</button>
+          </div>
+          <div class="card">
+            <div class="card__header"><div><h3 class="card__title">All Tasks</h3><p class="card__subtitle">Search, filter, and update your work.</p></div><span class="pill pill--neutral" id="tasks-count-pill">0 tasks</span></div>
+            <div class="filters-bar">
+              <div class="filter-field filter-field--grow"><label class="filter-label" for="task-search">Search</label><input type="text" id="task-search" class="form-input" placeholder="Search by title or description..." autocomplete="off"></div>
+              <div class="filter-field"><label class="filter-label" for="filter-status">Status</label><select id="filter-status" class="form-input"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option></select></div>
+              <div class="filter-field"><label class="filter-label" for="filter-priority">Priority</label><select id="filter-priority" class="form-input"><option value="all">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div>
+              <div class="filter-field"><label class="filter-label" for="filter-subject">Subject</label><select id="filter-subject" class="form-input"><option value="all">All subjects</option></select></div>
+              <div class="filter-field filter-field--btn"><label class="filter-label" aria-hidden="true">&nbsp;</label><button class="btn btn--ghost" id="btn-clear-filters" type="button">Clear</button></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="tasks-table">
+                <thead><tr><th class="col-check">Done</th><th>Title</th><th>Subject</th><th>Due Date</th><th>Priority</th><th>Status</th><th class="col-actions">Actions</th></tr></thead>
+                <tbody id="tasks-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="tasks-empty"><div class="empty-state__icon">&#10003;</div><p class="empty-state__title">No tasks found</p><p class="empty-state__text">Add a new task or adjust your filters.</p></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-subjects">
+          <div class="page-header">
+            <div><h2 class="page-heading">Subjects</h2><p class="page-subheading">Organize your work by subject or course.</p></div>
+            <button class="btn btn--primary" id="btn-add-subject" type="button"><span class="btn__icon">+</span> Add Subject</button>
+          </div>
+          <div class="subjects-grid" id="subjects-grid"></div>
+          <div class="empty-state empty-state--card" id="subjects-empty">
+            <div class="empty-state__icon">&#9733;</div><p class="empty-state__title">No subjects yet</p><p class="empty-state__text">Add subjects to organize tasks, notes, and your timetable.</p>
+            <button class="btn btn--primary btn--small" id="btn-add-subject-empty" type="button">Add your first subject</button>
+          </div>
+        </section>
+
+        <section class="page" id="page-calendar">
+          <div class="page-header">
+            <div><h2 class="page-heading">Calendar</h2><p class="page-subheading">See your deadlines on a monthly view.</p></div>
+            <div class="page-header__actions"><button class="btn btn--ghost" id="cal-today-btn" type="button">Today</button></div>
+          </div>
+          <div class="calendar-layout">
+            <div class="card calendar-card">
+              <div class="calendar-nav">
+                <button class="icon-btn cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">&#8249;</button>
+                <h3 class="calendar-month-label" id="cal-month-label">Month Year</h3>
+                <button class="icon-btn cal-nav-btn" id="cal-next" type="button" aria-label="Next month">&#8250;</button>
+              </div>
+              <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div class="calendar-legend">
+                <span class="legend-inline"><span class="legend-dot legend-dot--blue"></span> Has tasks</span>
+                <span class="legend-inline"><span class="legend-dot legend-dot--red"></span> Overdue</span>
+                <span class="legend-inline"><span class="legend-dot legend-dot--green"></span> All done</span>
+              </div>
+            </div>
+            <div class="card calendar-detail">
+              <div class="card__header"><div><h3 class="card__title" id="cal-detail-title">Selected Date</h3><p class="card__subtitle" id="cal-detail-subtitle">Tasks due on this day</p></div><button class="btn btn--primary btn--small" id="cal-add-task-btn" type="button">+ Task</button></div>
+              <ul class="task-list" id="cal-day-list"></ul>
+              <p class="empty-inline" id="cal-day-empty">No tasks due on this date.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-timetable">
+          <div class="page-header">
+            <div><h2 class="page-heading">Timetable</h2><p class="page-subheading">Plan your weekly study sessions.</p></div>
+            <button class="btn btn--primary" id="btn-add-session" type="button"><span class="btn__icon">+</span> Add Session</button>
+          </div>
+          <div class="card">
+            <div class="card__header"><div><h3 class="card__title">Weekly Schedule</h3><p class="card__subtitle">Your study sessions organized by day.</p></div></div>
+            <div class="timetable-grid" id="timetable-grid"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-notes">
+          <div class="page-header">
+            <div><h2 class="page-heading">Notes</h2><p class="page-subheading">Keep study notes and ideas in one place.</p></div>
+            <button class="btn btn--primary" id="btn-add-note" type="button"><span class="btn__icon">+</span> Add Note</button>
+          </div>
+          <div class="notes-layout">
+            <div class="card notes-list-card">
+              <div class="card__header"><div><h3 class="card__title">Your Notes</h3><p class="card__subtitle">Select a note to view or edit.</p></div><span class="pill pill--neutral" id="notes-count-pill">0</span></div>
+              <div class="notes-search-wrap"><input type="text" id="note-search" class="form-input" placeholder="Search notes..." autocomplete="off"></div>
+              <ul class="notes-list" id="notes-list"></ul>
+              <p class="empty-inline" id="notes-empty">No notes yet. Create one to get started.</p>
+            </div>
+            <div class="card note-editor-card">
+              <div class="card__header">
+                <div><h3 class="card__title">Note Editor</h3><p class="card__subtitle" id="note-editor-subtitle">Create or select a note.</p></div>
+                <div class="note-editor-actions"><button class="btn btn--ghost btn--small" id="btn-delete-note" type="button">Delete</button><button class="btn btn--primary btn--small" id="btn-save-note" type="button">Save Note</button></div>
+              </div>
+              <div class="note-editor" id="note-editor">
+                <div class="form-group"><label class="form-label" for="note-title">Title <span class="req">*</span></label><input type="text" id="note-title" class="form-input" placeholder="Note title" maxlength="120"></div>
+                <div class="form-group"><label class="form-label" for="note-subject">Subject</label><select id="note-subject" class="form-input"><option value="">No subject</option></select></div>
+                <div class="form-group form-group--grow"><label class="form-label" for="note-content">Content</label><textarea id="note-content" class="form-input form-textarea" placeholder="Write your notes here..." rows="14"></textarea></div>
+                <div class="note-editor-footer"><p class="muted-note" id="note-meta">No note selected.</p><p class="form-feedback" id="note-feedback" aria-live="polite"></p></div>
+              </div>
+              <div class="note-editor-placeholder" id="note-editor-placeholder"><div class="empty-state__icon">&#9998;</div><p class="empty-state__title">No note selected</p><p class="empty-state__text">Pick a note from the list or create a new one.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-progress">
+          <div class="page-header"><div><h2 class="page-heading">Progress</h2><p class="page-subheading">Track completion across tasks and subjects.</p></div></div>
+          <div class="stats-grid stats-grid--three">
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Overall Completion</p><span class="stat-card__badge stat-card__badge--blue">Total</span></div><p class="stat-card__value" id="prog-overall">0%</p><p class="stat-card__note" id="prog-overall-note">0 of 0 tasks completed</p></div>
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Completed</p><span class="stat-card__badge stat-card__badge--green">Done</span></div><p class="stat-card__value stat-card__value--green" id="prog-completed">0</p><p class="stat-card__note">Tasks finished</p></div>
+            <div class="stat-card"><div class="stat-card__top"><p class="stat-card__label">Pending / In Progress</p><span class="stat-card__badge stat-card__badge--amber">Open</span></div><p class="stat-card__value stat-card__value--amber" id="prog-pending">0</p><p class="stat-card__note">Tasks still active</p></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Overall Progress</h3><p class="card__subtitle">Your completion across all tasks</p></div><span class="pill pill--blue" id="prog-percent-pill">0%</span></div>
+              <div class="progress-ring-wrap progress-ring-wrap--center"><div class="progress-ring progress-ring--lg" id="prog-ring" style="--pct:0;"><div class="progress-ring__inner"><span class="progress-ring__value" id="prog-ring-val">0%</span><span class="progress-ring__label">Done</span></div></div></div>
+              <div class="bar-track bar-track--lg"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+              <p class="muted-note" id="prog-bar-note">Add tasks to start tracking progress.</p>
+            </div>
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Weekly Productivity</h3><p class="card__subtitle">Tasks completed in the last 7 days</p></div></div>
+              <div class="weekly-chart" id="weekly-chart"></div>
+              <p class="muted-note">Based on tasks marked as completed.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__header"><div><h3 class="card__title">Subject-wise Progress</h3><p class="card__subtitle">Completion for each subject</p></div></div>
+            <div class="subject-progress-list" id="subject-progress-list"></div>
+            <p class="empty-inline" id="subject-progress-empty">No subjects yet. Add subjects to see per-subject progress.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-header"><div><h2 class="page-heading">Settings</h2><p class="page-subheading">Personalize the app and manage your data.</p></div></div>
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Appearance</h3><p class="card__subtitle">Choose how StudyFlow looks.</p></div></div>
+              <div class="setting-row">
+                <div class="setting-row__info"><p class="setting-row__label">Dark mode</p><p class="setting-row__desc">Switch between light and dark theme. Your choice is saved.</p></div>
+                <button class="toggle-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode"><span class="toggle-switch__thumb"></span></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">Data Management</h3><p class="card__subtitle">Backup, restore, or reset your local data.</p></div></div>
+              <div class="setting-row"><div class="setting-row__info"><p class="setting-row__label">Export data</p><p class="setting-row__desc">Download all tasks, subjects, notes, and settings as a JSON file.</p></div><button class="btn btn--ghost" id="btn-export" type="button">Export JSON</button></div>
+              <div class="setting-row"><div class="setting-row__info"><p class="setting-row__label">Import data</p><p class="setting-row__desc">Restore from a previously exported JSON backup.</p></div><div><input type="file" id="import-file" accept=".json,application/json" class="sr-only"><button class="btn btn--ghost" id="btn-import" type="button">Import JSON</button></div></div>
+              <div class="setting-row setting-row--danger"><div class="setting-row__info"><p class="setting-row__label">Clear all data</p><p class="setting-row__desc">Permanently delete all tasks, subjects, notes, and sessions from this browser.</p></div><button class="btn btn--danger" id="btn-clear-data" type="button">Clear Data</button></div>
+              <p class="form-feedback" id="settings-feedback" aria-live="polite"></p>
+            </div>
+            <div class="card">
+              <div class="card__header"><div><h3 class="card__title">About</h3><p class="card__subtitle">App information.</p></div></div>
+              <div class="about-list">
+                <div class="about-row"><span class="about-row__label">App</span><span class="about-row__value">StudyFlow - Student Productivity Management System</span></div>
+                <div class="about-row"><span class="about-row__label">Storage</span><span class="about-row__value">Local (saved in this browser)</span></div>
+                <div class="about-row"><span class="about-row__label">Version</span><span class="about-row__value">1.0.0</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><p>StudyFlow &middot; Student Productivity Management System &middot; Data saved locally in your browser</p></footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+      <div class="modal__header"><div><h3 class="modal__title" id="task-modal-title">Add Task</h3><p class="modal__subtitle">Fill in the details below.</p></div><button class="icon-btn modal__close" id="task-modal-close" type="button" aria-label="Close">&times;</button></div>
+      <form id="task-form" class="modal__body" novalidate>
+        <input type="hidden" id="task-id">
+        <div class="form-group"><label class="form-label" for="task-title">Title <span class="req">*</span></label><input type="text" id="task-title" class="form-input" placeholder="e.g. Read Chapter 5" maxlength="120" required></div>
+        <div class="form-group"><label class="form-label" for="task-desc">Description</label><textarea id="task-desc" class="form-input form-textarea form-textarea--sm" placeholder="Optional details..." rows="3"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="task-subject">Subject</label><select id="task-subject" class="form-input"><option value="">No subject</option></select></div>
+          <div class="form-group"><label class="form-label" for="task-due">Due date</label><input type="date" id="task-due" class="form-input"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="task-priority">Priority</label><select id="task-priority" class="form-input"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select></div>
+          <div class="form-group"><label class="form-label" for="task-status">Status</label><select id="task-status" class="form-input"><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option></select></div>
+        </div>
+        <p class="form-feedback" id="task-form-feedback" aria-live="polite"></p>
+        <div class="modal__footer"><button type="button" class="btn btn--ghost" id="task-cancel-btn">Cancel</button><button type="submit" class="btn btn--primary" id="task-save-btn">Save Task</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="subject-modal">
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+      <div class="modal__header"><div><h3 class="modal__title" id="subject-modal-title">Add Subject</h3><p class="modal__subtitle">Create a subject to organize your work.</p></div><button class="icon-btn modal__close" id="subject-modal-close" type="button" aria-label="Close">&times;</button></div>
+      <form id="subject-form" class="modal__body" novalidate>
+        <input type="hidden" id="subject-id">
+        <div class="form-group"><label class="form-label" for="subject-name">Subject name <span class="req">*</span></label><input type="text" id="subject-name" class="form-input" placeholder="e.g. Mathematics" maxlength="60" required></div>
+        <div class="form-group"><label class="form-label" for="subject-color">Color</label><select id="subject-color" class="form-input"><option value="blue">Blue</option><option value="green">Green</option><option value="amber">Amber</option><option value="red">Red</option><option value="purple">Purple</option><option value="teal">Teal</option></select></div>
+        <p class="form-feedback" id="subject-form-feedback" aria-live="polite"></p>
+        <div class="modal__footer"><button type="button" class="btn btn--ghost" id="subject-cancel-btn">Cancel</button><button type="submit" class="btn btn--primary" id="subject-save-btn">Save Subject</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="session-modal">
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+      <div class="modal__header"><div><h3 class="modal__title" id="session-modal-title">Add Study Session</h3><p class="modal__subtitle">Plan a session in your weekly timetable.</p></div><button class="icon-btn modal__close" id="session-modal-close" type="button" aria-label="Close">&times;</button></div>
+      <form id="session-form" class="modal__body" novalidate>
+        <input type="hidden" id="session-id">
+        <div class="form-group"><label class="form-label" for="session-day">Day <span class="req">*</span></label><select id="session-day" class="form-input"><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select></div>
+        <div class="form-group"><label class="form-label" for="session-subject">Subject <span class="req">*</span></label><select id="session-subject" class="form-input" required><option value="">Select a subject</option></select></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="session-start">Start time <span class="req">*</span></label><input type="time" id="session-start" class="form-input" required></div>
+          <div class="form-group"><label class="form-label" for="session-end">End time <span class="req">*</span></label><input type="time" id="session-end" class="form-input" required></div>
+        </div>
+        <p class="form-feedback" id="session-form-feedback" aria-live="polite"></p>
+        <div class="modal__footer"><button type="button" class="btn btn--ghost" id="session-cancel-btn">Cancel</button><button type="submit" class="btn btn--primary" id="session-save-btn">Save Session</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal__header"><div><h3 class="modal__title" id="confirm-modal-title">Confirm</h3><p class="modal__subtitle" id="confirm-modal-message">Are you sure?</p></div><button class="icon-btn modal__close" id="confirm-modal-close" type="button" aria-label="Close">&times;</button></div>
+      <div class="modal__body"><div class="modal__footer modal__footer--flush"><button type="button" class="btn btn--ghost" id="confirm-cancel-btn">Cancel</button><button type="button" class="btn btn--danger" id="confirm-ok-btn">Delete</button></div></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
